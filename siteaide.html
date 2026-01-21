@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aide a tools</title>
+    <style>
+
+        @keyframes slide {
+            from{
+                opacity: 1;
+                transform: translateX(100vw) translateY(100vh) scaleY(1);
+            }
+            40%{
+                opacity: 1;
+                transform: translateX(0vw) translateY(-25vh) scaleY(2);
+            }
+            50%{
+                opacity: 1;
+                transform: translateX(0vw) translateY(-25vh) scaleY(2);
+            }
+            to{
+                opacity: 1;
+                transform: translateX(-100vw) translateY(-100vh) scaleY(1);
+            }
+        }
+
+        body {
+            background-color: rgb(0, 0, 0);
+            margin: 0;
+            padding: 0;
+            height: 500vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        .styleee {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0);
+            backdrop-filter: blur(4px);
+            position: absolute;
+            z-index: 1;
+            width: 100vw;
+            font-size: 5vw;
+            top:20vh;
+            color:rgb(0, 0, 0);
+        }
+        .image {
+            position: absolute;
+            z-index: 0;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            transition: transform 0.1s;
+        }
+        .box{
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 200px; 
+            height: 100px;
+            background-color: black;
+            color: white;
+            width:100vw;
+            height:50vh;
+            opacity: 0;
+            text-align:center;
+
+
+            animation-name: slide;
+            animation-duration: 2s;
+            animation-timeline: scroll();
+            animation-range: 0% 90%;
+        }
+        .noetire{
+            font-size:large;
+            height:4vh;
+            width:auto;
+        }
+        .mail{
+            color:white;
+        }
+    </style>
+</head>
+<body>
+    <img class="image" src="image.webp" id="bg">
+    <div class="styleee">
+        <h1>Besoin d'aide ?</h1>
+    </div>
+    <div class="scroll">
+        <div class="box">
+            <h3 class="noetire">n'ésitez pas a m'envoyer un email ! pour faire cliquer sur ce lien :</h3>
+            <a class="mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=alexis.crochet.perso@gmail.com&su=Bonjour&body=Message%20à%20envoyer" target="_blank">
+                Envoyer un email via Gmail
+            </a>
+
+        </div>
+    </div>
+    <script>
+        const bg = document.getElementById('bg');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            bg.style.transform = `translateY(${scrollY * 0.5}px)`; 
+        });
+    </script>
+</body>
+</html>
